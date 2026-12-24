@@ -1180,7 +1180,6 @@ const server = http.createServer(async (req, res) => {
       finally { if (modelOperation) modelOperations--; }
     }
     if (path.startsWith('/v1/')) {
-      if (store.get().serving?.pauseServing) return error(res, 503, 'The Strata API server is disabled. Enable it in Settings → General.');
       if (storageChanging && method !== 'GET') return error(res, 409, 'Wait for the model folder check to finish.');
       return await openai(req, res, apiPath(path), method, 'app');
     }
@@ -2871,6 +2870,7 @@ async function api(req, res, path, method, url) {
 const V1_FOREIGN_PAGE = 'Other websites can\'t use this API while no API key is set. Set an API key in Serving to allow it.';
 /** `via`: the listener the request came in on: 'app' (this app's own port), 'share' (LAN sharing) or 'tunnel' (#5661: MCP tools only on 'app'). */
 async function openai(req, res, path, method, via) {
+  if (serving.state().pauseServing) return error(res, 503, 'The Strata API server is disabled. Enable it in Settings → General.');
   if (!serving.authorized(req)) return error(res, 401, 'Invalid API key');
   // Without an API key, a web page of another site may not use the model (serving.mjs v1OriginRefused; strata serve has the same rule).
   if (serving.v1OriginRefused(req, via)) return error(res, 403, V1_FOREIGN_PAGE);
