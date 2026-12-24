@@ -3,3 +3,6 @@
 
 ## Поиск установленного движка
 Первичный поиск *q4*lite* в LocalAppData/Strata и AppData/Strata не дал вывода. Обнаружены три каталога: %LOCALAPPDATA%/ai.strata.desktop, %LOCALAPPDATA%/Strata, D:/AI/Strata. Требуется поиск EXE во всех трёх и проверка CLI. qwen4_family.py содержит PLE Q4/Q8, выбор основного или специализированного движка и rtx30_exact_default_env. Наличие установленного Q4 Lite пока не подтверждено.
+
+## Результат поиска EXE
+Обнаружены %LOCALAPPDATA%/Strata/components/engine/0.1.93-windows-x86_64-cuda-cuda13/strata.exe, исполняемый файл strata-visio... (имя обрезано PowerShell), D:/AI/Strata/strata-desktop.exe. Q4 Lite не обнаружен в проверенных каталогах. Get-Command strata не вернул результата. Следующий тест: прямой вызов strata.exe --version и фильтр --help. Поддержка конкретной Qwen4 не подтверждена.
