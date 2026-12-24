@@ -1180,6 +1180,7 @@ const server = http.createServer(async (req, res) => {
       finally { if (modelOperation) modelOperations--; }
     }
     if (path.startsWith('/v1/')) {
+      if (store.get().serving?.pauseServing) return error(res, 503, 'The Strata API server is disabled. Enable it in Settings → General.');
       if (storageChanging && method !== 'GET') return error(res, 409, 'Wait for the model folder check to finish.');
       return await openai(req, res, apiPath(path), method, 'app');
     }
