@@ -9,3 +9,6 @@
 
 ## Освобождение VRAM
 lms unload --all: Unloaded 1 model (qwen/qwen4-35b-a3b), PASS. После выгрузки RTX 3060 Ti: total 8192, used 2016, free 6009 MiB. Прирост свободной VRAM 4302 MiB. Фильтр справки с native\b захватил native-* и не показал ограничитель генерации; требуется точный фильтр с пробелом после имени параметра. Нативная загрузка и генерация не выполнялись; достаточность VRAM не доказана.
+
+## S09.1 — план первого native smoke test
+CLI подтвердил --native SHARD1, --max-new N (default 16), --max-context N (default 4096), --expert-cache N (default 0). Предложен generate --native <existing Qwen4 Q4_K_M GGUF> --tokens "1,2,3" --max-new 8 --max-context 512 --expert-cache 0 --gpu 0. PLE не отключается. Отдельный pack не передаётся: проверяется возможность штатной загрузки native; требования к pack и совместимость PLE Q5_0 остаются неподтверждёнными. Тест проверяет загрузку/вычисления, не качество текста. Статус PENDING, результат ещё не получен.
