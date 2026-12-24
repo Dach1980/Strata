@@ -50,5 +50,11 @@
  "ui49": "Answer the question above to continue…",
  "ui50": "Question waiting for your answer",
  "ui51": "Expand question",
- "ui52": "Minimize question"
+ "ui52": "Minimize question",
+ "ui53": "API server for local models",
+ "ui54": "Allow Goose and other OpenAI-compatible apps to use models loaded in Strata. The API URL follows the App port; turning this off blocks API requests without closing the Strata window or unloading the model.",
+ "ui55": "Use this URL in Goose or another OpenAI-compatible client. The URL follows the current App port.",
+ "ui56": "API requests are blocked while this is off. The Strata window and loaded model keep running.",
+ "ui57": "API paused",
+ "ui58": "Could not change the API server state."
 }
