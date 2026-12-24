@@ -6,6 +6,7 @@ import { Brand } from '../components/Brand';
 import { SettingsModels } from '../components/SettingsModels';
 import { SettingsTools } from '../components/SettingsTools';
 import { SettingsStorage } from '../components/SettingsStorage';
+import { ApiServerSetting } from '../components/ApiServerSetting';
 import { PrivacyNotes } from '../components/PrivacyNotes';
 import { AboutVersions, SettingsUpdates } from '../components/SettingsUpdates';
 import { NativeOperations } from '../components/NativeOperations';
@@ -50,6 +51,7 @@ export function SettingsScreen() {
         { section: 'General', label: 'Auto-generate short chat titles', hint: 'Uses the active model to name a new conversation with a short title after the first reply.', aliases: 'title chat name summary automatic generate', control: <AutoChatTitleSetting /> },
         { section: 'Update', label: 'Check for updates automatically', hint: 'Quietly checks once per day on startup whether a newer Strata release is available, without downloading anything.', aliases: 'auto update check release background version', control: <AutoUpdateCheckSetting /> },
         ...(shell?.desktop ? [{ section: 'General', label: 'App port', hint: 'The port Strata’s window and local address use. Leave it empty to let Strata choose (47831 when it is free). Applies the next time Strata starts.', aliases: 'network address 47831 localhost api', control: <PortSetting shell={shell} save={saveShell} /> }] : []),
+        { section: 'General', label: 'API server for local models', hint: 'Allow Goose and other OpenAI-compatible apps to use models loaded in Strata. The API URL follows the App port; turning this off blocks API requests without closing the Strata window or unloading the model.', aliases: 'openai compatible endpoint base url goose local api server enable disable', control: <ApiServerSetting /> },
         { section: 'General', label: 'Download source', hint: 'Where model files come from when Hugging Face and ModelScope hold the same file. Automatic measures both for a few seconds and takes the faster one. Every file is checked against the same SHA-256 whichever site it comes from. Applies to the next download.', aliases: 'modelscope hugging face huggingface mirror download china eu speed slow source', control: <DownloadSourceSetting /> },
         { section: 'General', label: 'Model server port', hint: 'The starting port local model servers use (default 18500). Leave empty for automatic; Strata avoids probing port 8080 so it does not conflict with other local apps such as Spring Boot. Applies the next time a model loads.', aliases: '8080 18500 spring boot port conflict engine model server localhost api', advanced: true, control: <ModelPortSetting /> },
         { section: 'General', label: 'Number quotes', hint: 'When one message quotes several passages, each gets a number and says who wrote it, so the assistant can tell them apart. Start a line with [1] or [2] to answer one of them.', aliases: 'quote quoting numbered reference passages', advanced: true, control: <NumberQuotesSetting /> },
