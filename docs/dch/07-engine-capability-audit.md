@@ -3,3 +3,6 @@
 
 ## Уточнение CLI
 Справка generate: --pack DIR, --tokens LIST / --tokens-file PATH, --gpu LIST. --ple-gguf PATH: required PLE table (original second GGUF shard); with --native, the model's shard that holds per_layer_token_embd.weight when not given. Это указывает на автоматический выбор PLE в native-режиме, но поддержка единого GGUF не доказана. Также доступны KV fp16/int8/q4_0/k8v4, kv-grow. PowerShell NativeCommandError при выводе справки в stderr не является доказательством отказа вычислений. Следующий шаг: точная семантика --native, проверка наличия PLE-тензора и типов загрузчика. Запуск весов ещё не выполнялся.
+
+## PLE и VRAM
+Локальная tensor_types подтвердила per_layer_token_embd.weight:6 (Q5_0), blk.1.ple_conv1d.weight:1 (F16), ple_key.weight:12 (Q4_K), ple_norm_conv/key/query.weight:0 (F32), ple_value.weight:12 (Q4_K). Наличие PLE в едином GGUF подтверждено; поддержка Q5_0 движком не проверена. CLI --native SHARD1 подтверждён. NVIDIA RTX 3060 Ti: total 8192, used 6318, free 1707 MiB. Следующий шаг: выгрузить LM Studio, повторить VRAM, уточнить ограничитель генерации. Запуск модели не выполнен.
