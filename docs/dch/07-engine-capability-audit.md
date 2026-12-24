@@ -6,3 +6,6 @@
 
 ## PLE и VRAM
 Локальная tensor_types подтвердила per_layer_token_embd.weight:6 (Q5_0), blk.1.ple_conv1d.weight:1 (F16), ple_key.weight:12 (Q4_K), ple_norm_conv/key/query.weight:0 (F32), ple_value.weight:12 (Q4_K). Наличие PLE в едином GGUF подтверждено; поддержка Q5_0 движком не проверена. CLI --native SHARD1 подтверждён. NVIDIA RTX 3060 Ti: total 8192, used 6318, free 1707 MiB. Следующий шаг: выгрузить LM Studio, повторить VRAM, уточнить ограничитель генерации. Запуск модели не выполнен.
+
+## Освобождение VRAM
+lms unload --all: Unloaded 1 model (qwen/qwen4-35b-a3b), PASS. После выгрузки RTX 3060 Ti: total 8192, used 2016, free 6009 MiB. Прирост свободной VRAM 4302 MiB. Фильтр справки с native\b захватил native-* и не показал ограничитель генерации; требуется точный фильтр с пробелом после имени параметра. Нативная загрузка и генерация не выполнялись; достаточность VRAM не доказана.
