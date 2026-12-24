@@ -12,3 +12,6 @@ lms unload --all: Unloaded 1 model (qwen/qwen4-35b-a3b), PASS. После выг
 
 ## S09.1 — план первого native smoke test
 CLI подтвердил --native SHARD1, --max-new N (default 16), --max-context N (default 4096), --expert-cache N (default 0). Предложен generate --native <existing Qwen4 Q4_K_M GGUF> --tokens "1,2,3" --max-new 8 --max-context 512 --expert-cache 0 --gpu 0. PLE не отключается. Отдельный pack не передаётся: проверяется возможность штатной загрузки native; требования к pack и совместимость PLE Q5_0 остаются неподтверждёнными. Тест проверяет загрузку/вычисления, не качество текста. Статус PENDING, результат ещё не получен.
+
+## S09.1 — результат и S09.2
+S09.1 FAIL (CLI syntax): фактический журнал начинается с `unknown argument: generate`, хотя справка показывает `strata generate`. Загрузка модели не подтверждена, совместимость весов не оценена. S09.2 PENDING: удалить аргумент generate, сохранить остальные параметры и добавить --ram-keep-gib 8 (резерв RAM), отдельный журнал S09.2-native-test.log. PLE не отключать. Исходники и GGUF не изменяются.
